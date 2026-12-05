@@ -1,4 +1,4 @@
-# Decisões de design — Entrega 2
+# Decisões de design — Entregas 2 e 3
 
 **Composição em vez de herança.** O acervo combina itens, exemplares e metadados
 específicos de jogos. Mantivemos a composição `Item`–`Exemplar` e a associação por
@@ -81,18 +81,23 @@ explicitamente pendentes.
 
 ## Entrega 3
 
-**Contagem por categoria.** A consulta precisa somar o histórico e agrupar grafias que
-diferem apenas em caixa. Escolhemos um Stream que localiza a categoria do item,
-normaliza com `Locale.ROOT` e soma ocorrências com `toMap`. Rejeitamos um laço
-com mapa mutável e `groupingBy`, que rejeita a categoria nula aceita no cadastro.
-A consequência é uma contagem que preserva os dados legados sob a chave nula e
-devolve um mapa de leitura.
+**Contagem por categoria.**
+- **Contexto:** a consulta soma o histórico, agrupa grafias que diferem apenas em caixa e precisa respeitar categorias nulas aceitas no cadastro.
+- **Decisão:** usar Stream para localizar a categoria, normalizá-la com `Locale.ROOT` quando não for nula e somar com `toMap`, fornecendo `HashMap` como mapa de destino.
+- **Alternativa rejeitada:** `groupingBy` diretamente, pois não aceita chave nula; também foi rejeitado um laço com mapa mutável.
+- **Consequência:** categorias nulas são preservadas sob a chave `null`, grafias equivalentes são agrupadas e o resultado é exposto como mapa de leitura. O teste complementar cobre chave nula coexistindo com categoria nomeada.
 
 **Taxa de ocupação.** A taxa considera emprestados no numerador e os exemplares
 em circulação no denominador. Escolhemos filtrar as baixas e calcular a média de
 1 para emprestado e 0 para os demais. Rejeitamos contar em dois percursos.
 A consequência é uma única passagem, incluindo reservados no denominador e
 retornando 0.0 quando não há exemplares em circulação.
+
+**Consultas somente de leitura.**
+- **Contexto:** os quatro relatórios devem consultar o estado sem alterar empréstimos, exemplares, usuários ou itens.
+- **Decisão:** verificar os snapshots das listas públicas antes e depois de executar os quatro relatórios sobre uma biblioteca com empréstimos ativos.
+- **Alternativa rejeitada:** testar apenas os valores retornados pelos relatórios, pois isso não detectaria mutações acidentais no estado compartilhado.
+- **Consequência:** a suíte também protege o caráter de consulta dos relatórios, comparando itens, exemplares, usuários, empréstimos e atrasos antes e depois.
 
 **Ranking de itens.** A consulta precisa ordenar pelo total histórico, incluindo
 devoluções. Escolhemos agrupar e contar por código, depois ordenar somente itens com
