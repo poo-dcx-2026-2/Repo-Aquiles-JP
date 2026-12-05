@@ -19,6 +19,20 @@ mvn -B -Dtest=CategoriaOcupacaoTest,RankingAtrasosTest test
 O workflow [build](.github/workflows/build.yml) executa `mvn -B verify` em pushes e PRs.
 O registro da Entrega 2 está em [docs/validacao-entrega-2.md](docs/validacao-entrega-2.md).
 
+## Relatórios da Entrega 3
+
+Os quatro relatórios consultam o histórico e o estado atual da biblioteca, sem
+alterá-los. Em `emprestimosPorCategoria()`, empréstimos ativos e devolvidos são
+contabilizados; grafias que diferem apenas em maiúsculas/minúsculas são agrupadas
+e categorias sem empréstimos não aparecem no mapa. Itens legados sem categoria
+são agrupados sob a chave `null`, conforme a regra documentada em
+[docs/decisoes.md](docs/decisoes.md).
+
+`taxaDeOcupacaoDoAcervo()` considera emprestados no numerador e exemplares em
+circulação no denominador, excluindo exemplares indisponíveis. Os relatórios de
+ranking e atraso também consideram o histórico conforme os critérios descritos
+nas decisões de design.
+
 ## Executar a demonstração dos relatórios
 
 ```sh
