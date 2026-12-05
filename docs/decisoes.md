@@ -82,10 +82,10 @@ explicitamente pendentes.
 ## Entrega 3
 
 **Contagem por categoria.**
-- **Contexto:** a consulta soma o histórico, agrupa grafias que diferem apenas em caixa e precisa respeitar categorias nulas aceitas no cadastro.
-- **Decisão:** usar Stream para localizar a categoria, normalizá-la com `Locale.ROOT` quando não for nula e somar com `toMap`, fornecendo `HashMap` como mapa de destino.
-- **Alternativa rejeitada:** `groupingBy` diretamente, pois não aceita chave nula; também foi rejeitado um laço com mapa mutável.
-- **Consequência:** categorias nulas são preservadas sob a chave `null`, grafias equivalentes são agrupadas e o resultado é exposto como mapa de leitura. O teste complementar cobre chave nula coexistindo com categoria nomeada.
+- **Contexto:** a consulta soma o histórico, agrupa grafias que diferem apenas em caixa e precisa respeitar categorias nulas aceitas no cadastro. Categorias sem qualquer empréstimo não devem aparecer no resultado.
+- **Decisão:** usar Stream para localizar a categoria, normalizá-la com `Locale.ROOT` quando não for nula e somar com `toMap`, fornecendo `HashMap` como mapa de destino. O mapa é formado a partir dos empréstimos existentes, não de todas as categorias cadastradas.
+- **Alternativa rejeitada:** `groupingBy` diretamente, pois não aceita chave nula; também foi rejeitado um laço com mapa mutável e a inclusão de categorias cadastradas com contagem zero, pois o relatório representa o histórico de empréstimos.
+- **Consequência:** categorias nulas são preservadas sob a chave `null`, grafias equivalentes são agrupadas e categorias sem empréstimos ficam ausentes. O resultado é exposto como mapa de leitura. `agrupaCategoriasSemDistinguirCaixaEContaDevolvidos()` compara o mapa completo com apenas a categoria emprestada, garantindo também que uma categoria cadastrada sem empréstimos não apareça. `categoriaNulaEhAgrupadaSemAfetarCategoriasNomeadas()` cobre a chave nula coexistindo com uma categoria nomeada.
 
 **Taxa de ocupação.** A taxa considera emprestados no numerador e os exemplares
 em circulação no denominador. Escolhemos filtrar as baixas e calcular a média de
