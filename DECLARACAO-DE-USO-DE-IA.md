@@ -42,5 +42,5 @@ Ao entregar, a equipe declara que:
 
 Assinaturas (nome e data, a preencher pelos próprios integrantes):
 
-- Aquiles Francisco da Silva: ____________________ Data: __________
+- Aquiles Francisco da Silva: Aquiles Francisco da Silva Data: __________
 - João Pedro de Lira Tavares: ____________________ Data: __________
