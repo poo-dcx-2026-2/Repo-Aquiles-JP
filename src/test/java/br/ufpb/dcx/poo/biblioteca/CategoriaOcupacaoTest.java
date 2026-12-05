@@ -38,6 +38,24 @@ class CategoriaOcupacaoTest {
     }
 
     @Test
+    void categoriaNulaEhAgrupadaSemAfetarCategoriasNomeadas() throws Exception {
+        biblioteca.acervo().cadastrarItem("N1", "Sem categoria 1", "Autor", null, 2000);
+        biblioteca.acervo().cadastrarItem("N2", "Sem categoria 2", "Autor", null, 2000);
+        biblioteca.acervo().adicionarExemplar("A", "A1");
+        biblioteca.acervo().adicionarExemplar("N1", "N1-1");
+        biblioteca.acervo().adicionarExemplar("N2", "N2-1");
+        biblioteca.emprestimos().emprestar("A1", "U", DIA);
+        biblioteca.emprestimos().emprestar("N1-1", "U", DIA);
+        biblioteca.emprestimos().emprestar("N2-1", "V", DIA);
+
+        Map<String, Long> resultado = biblioteca.relatorios().emprestimosPorCategoria();
+
+        assertEquals(2, resultado.size());
+        assertEquals(1L, resultado.get("livro"));
+        assertEquals(2L, resultado.get(null));
+    }
+
+    @Test
     void semEmprestimosMapeamentoVazio() {
         assertEquals(Map.of(), biblioteca.relatorios().emprestimosPorCategoria());
     }

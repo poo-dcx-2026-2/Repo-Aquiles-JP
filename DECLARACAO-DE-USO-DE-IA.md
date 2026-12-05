@@ -26,6 +26,7 @@ Uma linha por uso relevante. Se não houve uso, escreva "Não houve uso de ferra
 | 14/11/2026 | Codex (OpenAI) | Implementar a Entrega 2 a pedido do usuário no Repo-Aquiles-JP: domínio, reservas, persistência, testes e documentação. | Classes de `inicial/`, novo pacote `persistencia/`, `Entrega2Test`, `PersistenciaTest`, ampliação de `JogoDeTabuleiroTest`, README, decisões, UML e `.gitignore`. Contrato preservado. | O agente executou regressões da base, testes que detectaram pendências e a suíte final de 64 casos. A revisão e compreensão pelos dois integrantes, a demonstração e as assinaturas ainda precisam ser feitas por eles; não foram simuladas pelo agente. |
 | 14/11/2026 | ChatGPT (OpenAI, GPT-6) | Apoiar a ampliação da extensão `JogoDeTabuleiro` com `comportaGrupo(int)`, seguindo TDD: preparar testes de limites e entradas inválidas antes da implementação. | `src/test/java/br/ufpb/dcx/poo/biblioteca/JogoDeTabuleiroTest.java`, `src/main/java/br/ufpb/dcx/poo/biblioteca/inicial/JogoDeTabuleiro.java`, `README.md` e esta declaração. O pacote `contrato` não foi alterado. | Os testes, a implementação e a documentação devem ser revisados e compreendidos pelos integrantes; a execução local de `mvn -B verify` ainda precisa ser confirmada. As assinaturas permanecem em branco para preenchimento pelos próprios integrantes. |
 | 26/11/2026 | Codex (OpenAI) | Apoiar a implementação dos quatro relatórios com Streams e a consolidação da Entrega 3. | `RelatoriosEmMemoria`, `BibliotecaInicial`, `CategoriaOcupacaoTest`, `RankingAtrasosTest`, demonstração, README, decisões e UML. | O Codex registrou testes antes da implementação. A revisão da equipe e as assinaturas são pessoais. |
+| 04/12/2026 | ChatGPT (OpenAI, GPT-6) | Analisar lacunas de cobertura dos relatórios da Entrega 3 e preparar testes complementares de categoria nula e de ausência de efeitos colaterais nas consultas. | `CategoriaOcupacaoTest.java`, `RankingAtrasosTest.java`, `docs/decisoes.md` e esta declaração, na branch `aquiles/entrega3-testes-complementares`. | A assistência incluiu análise do contrato e dos testes existentes, elaboração das novas verificações e registro das decisões. Os integrantes devem revisar e executar os testes; a execução e a revisão humana ainda não foram confirmadas. |
 
 Correção do registro de 29/09: arquivos binários podem ser versionados no Git e em PRs.
 A Entrega 2 inclui `docs/modelo.svg`, gerado a partir do PlantUML, para sanar a ausência
@@ -41,5 +42,5 @@ Ao entregar, a equipe declara que:
 
 Assinaturas (nome e data, a preencher pelos próprios integrantes):
 
-- Aquiles Francisco da Silva: ____________________ Data: __________
+- Aquiles Francisco da Silva: Aquiles Francisco da Silva Data: __________
 - João Pedro de Lira Tavares: ____________________ Data: __________

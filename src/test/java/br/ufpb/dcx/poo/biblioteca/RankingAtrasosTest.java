@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 import br.ufpb.dcx.poo.biblioteca.contrato.Biblioteca;
+import br.ufpb.dcx.poo.biblioteca.contrato.EmprestimoView;
+import br.ufpb.dcx.poo.biblioteca.contrato.ExemplarView;
 import br.ufpb.dcx.poo.biblioteca.contrato.ItemView;
 import br.ufpb.dcx.poo.biblioteca.contrato.UsuarioView;
 import br.ufpb.dcx.poo.biblioteca.contrato.excecoes.DadosInvalidosException;
@@ -57,6 +59,29 @@ class RankingAtrasosTest {
         biblioteca.emprestimos().devolver("C1", DIA);
         assertEquals(0, ranking.getFirst().exemplaresDisponiveis());
         assertEquals(1, biblioteca.relatorios().itensMaisEmprestados(1).getFirst().exemplaresDisponiveis());
+    }
+
+    @Test
+    void consultasDosQuatroRelatoriosNaoAlteramEstadoDaBiblioteca() throws Exception {
+        biblioteca.emprestimos().emprestar("A1", "U", DIA);
+        biblioteca.emprestimos().emprestar("B1", "V", DIA);
+
+        List<ItemView> itensAntes = biblioteca.acervo().listarItens();
+        List<ExemplarView> exemplaresAntes = biblioteca.acervo().listarExemplares("A");
+        List<UsuarioView> usuariosAntes = biblioteca.usuarios().listarUsuarios();
+        List<EmprestimoView> emprestimosAntes = biblioteca.emprestimos().listarEmprestimosDoUsuario("U");
+        List<EmprestimoView> atrasadosAntes = biblioteca.emprestimos().listarAtrasados(DIA.plusDays(15));
+
+        biblioteca.relatorios().emprestimosPorCategoria();
+        biblioteca.relatorios().taxaDeOcupacaoDoAcervo();
+        biblioteca.relatorios().itensMaisEmprestados(3);
+        biblioteca.relatorios().usuariosComAtraso(DIA.plusDays(15));
+
+        assertEquals(itensAntes, biblioteca.acervo().listarItens());
+        assertEquals(exemplaresAntes, biblioteca.acervo().listarExemplares("A"));
+        assertEquals(usuariosAntes, biblioteca.usuarios().listarUsuarios());
+        assertEquals(emprestimosAntes, biblioteca.emprestimos().listarEmprestimosDoUsuario("U"));
+        assertEquals(atrasadosAntes, biblioteca.emprestimos().listarAtrasados(DIA.plusDays(15)));
     }
 
     @Test
